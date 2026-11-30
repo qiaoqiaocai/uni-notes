@@ -5,21 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     {% seo %}
-    <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/css/syntax.css' | relative_url }}">
-
-    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
-    <script>
-    MathJax = {
-      loader:  {load: ['[tex]/ams', '[tex]/mathtools']},
-      tex: {
-        packages: {'[+]': ['ams', 'mathtools']}
-      },
-      svg: {
-        fontCache: 'global'
-      }
-    };
-    </script>
+    <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
 
     <!--[if lt IE 9]>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
@@ -51,6 +37,8 @@
 
         <input type="checkbox" id="dark-mode-toggle" />
         <label for="dark-mode-toggle" class="toggle"></label>
+
+        <button id="scroll-top">Back to top</button>
       </header>
       <section>
 
@@ -65,15 +53,6 @@
       </footer>
     </div>
     <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
-    <script>
-      const darkMode = document.getElementById("dark-mode-toggle");
-
-      darkMode.addEventListener ("click", () => {
-        localStorage.setItem("darkMode", darkMode.checked);
-      });
-      if (localStorage.getItem("darkMode") == true) {
-        darkMode.checked = true;
-      }
-    </script>
+    <script src="{{ "/assets/js/buttons.js" | relative_url }}"></script>
   </body>
 </html>

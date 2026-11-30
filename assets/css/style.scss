@@ -11,6 +11,9 @@
     --quote-border: #C9C9C9;
     --bold-color: #444444;
     --border-color: #E5E5E5;
+    --hover-bg: #424040;
+    --totop-bg: #0490D6;
+    --totop-hover: #006699;
 }
 
 :has(#dark-mode-toggle:checked) {
@@ -21,6 +24,9 @@
     --quote-border: #C9C9C9;
     --bold-color: #BBBBBB;
     --border-color: #1A1A1A;
+    --hover-bg: #F2F2F2;
+    --totop-bg: #0490D6;
+    --totop-hover: #006699;
 }
 
 body {
@@ -65,9 +71,34 @@ blockquote {
     background-color: var(--quote-bg);
     background-repeat: no-repeat;
     background-position: center;
+    cursor: pointer;
+}
+
+.toggle:hover {
+    background-color: var(--hover-bg);
 }
 
 #dark-mode-toggle:checked + .toggle {
     background-image: url("../icons/moon.png");
 }
 
+#scroll-top {
+    position: fixed;
+    bottom: 0em;
+    right: 0em;
+    display: none;
+    background-image: url("../icons/arrow-up.png");
+    width: 2.8em;
+    height: 2.8em;
+    content: "";
+    border-radius: 50%;
+    background-color: var(--totop-bg);
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: 0.5s;
+    cursor: pointer;
+}
+
+#scroll-top:hover {
+    background-color: var(--totop-hover);
+}
