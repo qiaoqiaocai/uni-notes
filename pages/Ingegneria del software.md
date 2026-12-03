@@ -384,7 +384,7 @@ La qualità di un processo è una esigenza primaria. Un processo mal costruito e
   
 Un processo di qualità ha due piani:  
 ![[./img/Pasted image 20251126105855.png|Pasted image 20251126105855.png]]  
-Controllo di processo su ogni attività di processo significato.  
+Controllo di processo su ogni attività di processo significato all'entrata della repo.  
   
 Prima definire i processi (nel way of working)  
 Poi controllarli in modo di migliorarli in efficienza e efficacia  
@@ -414,59 +414,80 @@ Ci sono 5 livelli di maturità
   
 SPICE (Software Process Improvement Capability dEtermination, 1992)  
   
-PdQ (Piano di Qualifica)  
+PdQ (Piano di Qualifica), verifica e validazione  
 Obiettivi di qualità e fotografia di avanzamento  
   
 ### Verifica e Validazione  
-*Verifica* provvede tutti gli strumenti per una facile validazione. Si fa ad ogni passo.  
-*Validazione* conferma tramite evidenza oggettiva che il prodotto soddisfa i requisiti (aspettative utente e usi intesi). Si fa ai momenti culmine.  
+*Verifica* accerta che non abbiamo generato errori. Provvede tutti gli strumenti per una facile validazione. Si fa ad ogni passo.  
+*Validazione* conferma tramite evidenza oggettiva che il prodotto soddisfa i requisiti (aspettative utente e usi intesi). Si fa a fine progetto.  
+La verifica prepara il successo della validazione.  
   
 Una *milestone* è un punto fissato nel tempo nel quale abbiamo aspettative sul grado di avanzamento.  
 La *baseline* è il contenuto di una versione del prodotto stabile e approvata che può essere modificato solo dopo procedure formali di controllo delle modifiche.  
+  
+Tracciamento è una checklist di svolgimento.  
   
 La verifica fa (analisi di comportamento e proprietà)  
 - Analisi Statica sul documentazione e codice sorgente  
 - Analisi Dinamica sull'esecuzione del codice  
   
-**Analisi Statica**  
-AS può essere fatta tramite *metodi di lettura* (desk check) o *metodi algebrici* dalla quale si deriva una descrizione simbolica con significati che possono essere validati in automatico.  
+#### Analisi Statica  
+AS può essere fatta tramite *metodi di lettura* (desk check) o *metodi formali* basati su una prova assistita di proprietà.  
   
 {::nomarkdown} <u>Metodi di lettura</u> {:/nomarkdown} può essere eseguita tramite Walkthrough e Inspection.  
 *Walkthrough* si fa quando non si sa dove cercare. Si controlla tutto il perimetro. Non ha aspettative e non ha presupposti.  
-Passo 1: pianificazione con autori e verificatori  
+Passo 1: pianificazione tra autori e verificatori  
 Passo 2: lettura dai verificatori  
-Passo 3: discussione con autori e verificatori  
-Passo 4: correzione dei difetti dagli autori  
-Ogni passo documenta le attività svolte e i risultati.  
+Passo 3: discussione tra autori e verificatori  
+Passo 4: correzione dei difetti dagli autori (non dai verificatori)  
+Ogni passo verbalizza le attività svolte e i risultati.  
   
 *Inspection* mirata su un oggetto di verifica; ha aspettative e presupposti.  
 Passo 1.2: definizione della lista di controllo  
   
-**Analisi Dinamica**  
+Dai metodi formali si deriva una descrizione simbolica con significati che possono essere validati in automatico.  
+  
+#### Analisi Dinamica  
 AD viene fatta tramite test ripetibili specifici a  
-ambiente d'esecuzione: stato iniziale  
-attese: input richiesti e output attesi  
+- ambiente d'esecuzione: stato iniziale  
+- attese: input richiesti e output attesi  
+- procedure: esecuzione, analisi dei risultati  
+  
 Devono essere automatizzati usando  
 - *Driver*: componente attiva fittizia per pilotare il test  
 - *Stub*: componente passiva fittizia per simulare le parti del sistema non oggetto di test ma utili per la sua esecuzione  
 - *Logger*: componente non intrusivo di registrazione dei dati di esecuzione per analisi dei risultati  
   
 ![[./img/Pasted image 20251202094555.png|Pasted image 20251202094555.png]]  
+- Unità, singola componente vista dal main di un programma.  
+- Modulo, una frazione di unità.  
+  
 La definizione delle unità sono responsabilità del progettista.  
   
-Unità, singola componente vista dal main.  
+Si vuole fare analisi dal piccolo ad grande, non possibile con mancanza di main. Usare Driver e Stub.  
+  
+La correzione degli errori è un processo normato.  
 Quando si trovano errori, si deve fare la minore modifica possibile per correggere.  
   
 **Test di regressione**  
 Modifiche effettuate per aggiunta, correzione e rimozione, non devono condizionare funzionamenti già verificati, altrimenti causano *regressione*.  
-I test di regressione sono molto onerosi.  
+I rischi di regressione aumentano con l'aumento di accoppiamento. I test di regressione sono molto onerosi.  
   
+**Test di integrazione**  
 Nightly build è una build automatica fatta una volta al giorno.  
 Continuous Integration, fatta ogni volta viene completata una unità.  
+Push dell'unità > build e test automatico  
   
 Validazione  
 - *test di sistema* è interna dal fornitore  
 - *collaudo* è supervisionata dal committente  
+  
+| analisi<br>statica |     {::nomarkdown} <u>1. Capitolato</u> {:/nomarkdown}      | <------> |  {::nomarkdown} <u>9. Collaudo</u> {:/nomarkdown}  |  
+| ------------------ | :---------------------------: | :------: | :------------------: |  
+|                    |   2. Analisi dei requisiti    |  <-PQ->  |  8. Test di sistema  |  
+|                    |    3. Progettazione logica    |  <-PQ->  | Test di integrazione |  
+|                    | 4. Progettazione di dettaglio |  <-PQ->  |   6. Test di unità   |  
+|                    |               >               |          |          ^           |  
   
 Per ogni punto del modello a V (eccetto la codifica) viene affiancato da un documento.  
   
