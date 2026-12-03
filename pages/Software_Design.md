@@ -509,42 +509,112 @@ E' un surrogato che condivide la stessa interfaccia della classe da mediare.
 Es. smart pointer  
   
 ## Pattern comportamentali  
-Permettono la definizione d  
-### Command Pattern  
+Permette la definizione di come un oggetto svolge la sua funzione e come collabora con altri oggetti.  
+### Command  
 Definisce l'interfaccia per eseguirle una richiesta (oggetto)  
 ![command.png](./img/command.png)  
+  
+```java  
+public interface Command {  
+	void execute();  
+	void undo();  
+}  
+  
+public class Radio {  
+	public void turnOn(int intensity) { ... }  
+	  
+	public void turnOff() { ... }  
+}  
+  
+public class SwitchOnRadioCommand implements Command {  
+	private final Radio radio;  
+	private int frequency;  
+	  
+	public TurnOnCommand(Radio radio, int frequency) {   
+		this.radio = radio; this.frequency = frequency;  
+	}  
+	  
+	@Override  
+	public void execute() { radio.turnOn(frequency); }  
+}  
+  
+public class RemoteControl {  
+	public void pressButton(Command cmd) { cmd.execute(); }  
+	public void pressButton(Runnable cmd) { cmd.run(); }  
+}  
+  
+public class Client {  
+	public static void main(String[] args) {  
+		Radio radio = new Radio();  
+		int frequency = 5.5;  
+		TurnOnCommand turnOnCommand =  
+			new TurnOnCommand(radio, frequency);  
+		TurnOffComand turnOffCommand =   
+			new TurnOffCommand(radio);  
+		RemoteControl remoteControl = new RemoteControl();  
+		  
+		remoteControl.pressButton(TurnOnCommand);  
+		remoteControl.pressButton(() -> {  
+			light.turnOff(); // linguaggi funzionali  
+		});  
+	}  
+}  
+```  
   
 Gestisce richieste di cui non si conoscono i particolari  
 Passare in input tutti parametri necessari  
 Lambda, funzioni passate come parametri  
-### Strategy Pattern  
+  
+Problema: è difficile fare debug, gli errori si accumulano  
+  
+### Iterator  
+Fornisce l'accesso sequenziale agli elementi dell'aggregato senza esporre l'implementazione.  
+Ha un'interfaccia unica di attraversamento (polimorfismo).  
+  
+L'iteratore può essere esterno (attivo) dove l'utente controlla l'iterazione   
+```c++  
+// programmatico  
+auto it = array.begin();  
+while (it!=it.end()) { it.next(); ... }  
+```  
+  
+o interno (passivo) dove è controllato dall'iteratore stesso.  
+```java  
+// dichiarativo  
+for (var it : array) { ... }  
+```  
+  
+### Strategy  
 Definisce una famiglia di algoritmi intercambiabili.  
 ![strategy.png](./img/strategy.png)  
   
 Problema: non è detto che tutte le implementazioni hanno bisogno delle stesse informazioni, i metodi devono richiamare loro le informazioni aggiuntive di cui hanno bisogno  
   
-### Template Method Pattern  
-Fornisce un template del processo senza specificare il comportamento dei singoli  
-  
+### Template Method  
+Fornisce un template del processo senza specificare il comportamento dei singoli metodi  
   
 ```java  
+  
 public abstract class LoginManager {  
-	protected validateInput(username, password);  
-	protected authenticate(username, password);  
+	protected abstract void validateInput(username, password);  
+	protected abstract void authenticate(username, password);  
+	  
 	public User login(String username, String password) {  
 		validateInput(username, password);  
 		authenticate(username, password);  
-		return authorize(username);  
+		return authorizeHook(username);  
 	}  
 }  
 ```  
   
 Problema: è un pattern che si basa sull'estensione, è buono finché non permette override  
-### Iterator  
-Fornisce l'accesso sequenziale a un aggregato.  
-Abstract  
   
-L'iteratore può essere esterno (attivo) dove l'utente controlla l'iterazione o interno (passivo) dove è controllato dall'iteratore stesso.  
+![](./img/template-method-og.png)  
+  
+### Observer  
+Si devono gestire gli eventi su un oggetto osservato.  
+  
+Problema: notify() deve essere chiamato, inefficiente (notifica tutti gli observer)  
   
 ## SOLID Principles  
 - Single Responsibility principle  
