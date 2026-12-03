@@ -712,7 +712,8 @@ Altre informazioni utili:
 - da chi è gestita questa pagina?  
 - dove posso trovare informazioni più approfondite? etc..  
   
-Titolo dal particolare al generale  
+Titolo dal particolare al generale. Semplificare senza rimuovere informazioni fondamentali.  
+  
 L'arancio sprona a prendere decisioni (es. acquisto).  
   
 Schema a schede con menù che porta alle diverse pagine.  
@@ -721,12 +722,11 @@ LSD (Logo Search Directory)
 Directory presentano categorie con le loro sottocategorie  
 Considerare la dimensione della casella di ricerca: una casella lunga suggerisce la possibilità di digitare frasi  
   
-Il design fluido nei diversi dispositivi varia  
+Il design fluido nei diversi dispositivi varia per non perdere la sua usabilità.  
 - dimensione (%)  
 - caratteri supportati  
 - colori supportati  
 - formati immagini supportati  
-per non perdere la sua usabilità.  
   
 Layout a variabilità controllata / Responsive: le dimensioni possono variare all'interno di certi intervalli.  
   
@@ -739,7 +739,7 @@ Layout a variabilità controllata / Responsive: le dimensioni possono variare al
 | 1200px       | schermi grandi               |  
   
 Strategia creare per far funzionare al caso peggiore e poi migliorare.  
-1. i contenuti alla base  
+1. contenuti alla base  
 2. markup semantico  
 3. design visivo  
 4. interazione  
@@ -762,7 +762,9 @@ e feedforward, informazioni su cosa accadrà eseguendo una azione
 Funzionale(efficace e efficiente) > Robusta > Usabile > Accattivante  
   
 *Design emozionale*  
-Le emozioni aiutano gli utenti a interessarsi e ricordarsi informazioni, es. contrasto  
+Le emozioni aiutano gli utenti a interessarsi e ricordarsi informazioni.  
+Utile per gestire errori e imprevvisti.  
+es. contrasto  
 Attenzione a non usarne troppo, confonde.  
   
 Contenuto non interessante o presentato male porta apatia.  
@@ -773,7 +775,7 @@ Verifica
 - evitare tecnicismi e abbreviazioni  
 - usare la forma attiva e personale  
 - evitare verbi nascosti  
-Nei form mettere gli esem3pi sotto invece che nella casella.  
+Nei form mettere gli esempi sotto invece che nella casella.  
 area-live per gli errori, non solo il colore rosso  
   
 ## SEO (Search Engine Optimisation)  
@@ -920,3 +922,6 @@ La loro grandezza massima è 4093kb; per poter salvare più informazioni, usare 
 | Funzionalità       | login php con controlli di input<br>schema di ricerca ibrido (esatto + ambiguo) |  
 | Relazione          | tutte le decisioni di design, SEO                                               |  
 | Testato            | verificato dopo ogni modifica                                                   |  
+  
+internship@cam  
+centro ateneo museale
