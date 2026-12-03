@@ -605,7 +605,7 @@ Implementazione mediamente più efficiente, tenendo conto dei flag nodi aggiorna
 Costruire il cammino minimo seguendo i flag all'indietro.  
 ![](./img/Schermata_20261123_112254.png) ![110](./img/albero_cammin.png)  
   
-| iterazione | A     | B             | C             | D             | E             | F             | fla g |  
+| iterazione | A     | B             | C             | D             | E             | F             | flag  |  
 | ---------- | ----- | ------------- | ------------- | ------------- | ------------- | ------------- | ----- |  
 | h=0        | 0 (^) | $$+\infty$$ (^) | $$+\infty$$ (^) | $$+\infty$$ (^) | $$+\infty$$ (^) | $$+\infty$$ (^) | true  |  
 | h=1        | 0 (^) | +7 (A)        | +8 (A)        | $$+\infty$$ (^) | $$+\infty$$ (^) | $$+\infty$$ (^) | true  |  
@@ -613,38 +613,88 @@ Costruire il cammino minimo seguendo i flag all'indietro.
 | h=3        | 0 (^) | +7 (A)        | +6 (B)        | +8 (E)        | +8 (B)        | +9 (C)        | true  |  
 | h=4        | 0 (^) | +7 (A)        | +6 (B)        | +8 (E)        | +8 (B)        | +9 (C)        | false |  
   
+**Implementazione Bellman-Ford mediamente più efficiente**  
+>$$\pi_{s}:=0$$; set p(s)=^; Aggiornati := {s};  
+>for each $$v\in N-s$$ {set $$\pi_{v}:=+\infty$$, set p(v):=^}  
+>for h=1 to |N| {  
+>	set Aggiornati' := Aggiornati;  
+>	set Aggiornati := $$\emptyset$$;  
+>	for all ($$(i,j)\in A:i\in\text{Aggiornati'}\wedge\pi_{j}>\pi'_{i}+c_{ij}$$) do {  
+>		set $$\pi_{j}:=\pi'_{i}+c_{ij}$$;  
+>		set p(j) := i;  
+>		set Aggiornati := Aggiornati $$\cup\{j\}$$;  
+>	}  
+>	if (Aggiornati = $$\emptyset$$) then { STOP: $$\pi$$ è ottima}  
+>}   
+>STOP: $$\exists$$ ciclo di costo negativo  
+  
+![](./img/Schermata_20261124_105000.png)  
+  
+| iterazione | A     | B             | C             | D             | E             | F             | Aggiornati |  
+| ---------- | ----- | ------------- | ------------- | ------------- | ------------- | ------------- | ---------- |  
+| h=0        | 0 (^) | $$+\infty$$ (^) | $$+\infty$$ (^) | $$+\infty$$ (^) | $$+\infty$$ (^) | $$+\infty$$ (^) | A          |  
+| h=1        | 0 (^) | +1 (A)        | +2 (A)        | $$+\infty$$ (^) | $$+\infty$$ (^) | $$+\infty$$ (^) | B, C       |  
+| h=2        | 0 (^) | +1 (A)        | +2 (A)        | 0 (B)         | $$+\infty$$ (^) | -2 (C)        | D, F       |  
+| h=3        | 0 (^) | +1 (A)        | +2 (A)        | 0 (B)         | -3 (F)        | -2 (C)        | E          |  
+| h=4        | 0 (^) | 0 (E)         | +2 (A)        | -1 (E)        | -3 (F)        | -2 (C)        | B, D       |  
+| h=5        | 0 (^) | 0 (E)         | +1 (D)        | -1 (E)        | -3 (F)        | -2 (C)        | C          |  
+| h=6        | 0 (^) | 0 (E)         | +1 (D)        | -1 (E)        | -3 (F)        | -3 (C)        | F          |  
+  
+Albero? Grafo?   
+No, abbiamo terminato con un nodo aggiornato: c'è ciclo negativo F-C-D-E-F. Non esiste soluzione duale ammissibile.  
+  
+Cammini minimi con al più $$\bar{h}$$ archi  
+  
 Generalizzazione del cammino minimo con più inizi e fini  
 Variabile decisionale $$x_{ij}\in\mathbb{Z}_+$$  
-$$\begin{align}\min&\sum\limits_{(i,j)\in A}c_{ij}x_{ij}\\s.t.&\sum\limits_{(i,v)\in A}x_{iv}\sum\limits_{(v,j)\in A}x_{vj}=\begin{cases}\leq q&\\\geq q&\\0&v\in N\backslash\{s,d\}\end{cases}\\&\underbrace{x_{ij}\leq a_{ij}}_{\text{vincoli di capacità}}\\&x_{ij}\in\{0,1\}\quad\forall(i,j)\in A\end{align}$$  
+$$\begin{align}\min&\sum\limits_{(i,j)\in A}c_{ij}x_{ij}\\s.t.&\sum\limits_{(i,v)\in A}x_{iv}-\sum\limits_{(v,j)\in A}x_{vj}=\begin{cases}\leq q&\\\geq q&\\0&v\in N\backslash\{s,d\}\end{cases}\\&\underbrace{x_{ij}\leq a_{ij}}_{\text{vincoli di capacità}}\\&x_{ij}\in\{0,1\}\quad\forall(i,j)\in A\end{align}$$  
 Problema del flusso di costo minimo  
 Vincoli di capacità  
   
 problema di flusso massimo  
   
 **L'algoritmo di Dijkstra (label setting)**  
-> 0. $$\pi_{s}:=0$$; set p(s):=^; set $$S:=\emptyset$$; set $$\bar{S}:=N$$;  
+> 0) $$\pi_{s}:=0$$; set p(s):=^; set $$S:=\emptyset$$; set $$\bar{S}:=N$$;  
 >    for each $$v\in N\backslash\{s\}\{\text{set }\pi_{v}:=+\infty,$$ set p(v):=^}  
-> 1. set $$\hat{v}:=\arg\underset{i\in S}{\min}\{\pi_{i}\}$$  
+> 1) set $$\hat{v}:=\arg\underset{i\in S}{\min}\{\pi_{i}\}$$  
 >    set $$S:=S\cup\{\hat{v}\};\text{set }\bar{S}:=\bar{S}\backslash\{\hat{v}\}$$  
 >    if $$\bar{S}=\emptyset$$ then STOP: $$\pi$$ è ottimo  
-> 2. for all ($$j\in\Gamma_{\hat{v}}\cap\bar{S}:\pi_{j}>\pi_{\hat{v}}+c_{\hat{v}j}$$) do {  
+> 2) for all ($$j\in\Gamma_{\hat{v}}\cap\bar{S}:\pi_{j}>\pi_{\hat{v}}+c_{\hat{v}j}$$) do {  
 >     set $$\pi_{j}:=\pi_{\hat{v}}+c_{\hat{v}j}$$  
 >     set $$p(j):=\hat{v}$$  
->    } go to 1.  
+>    } go to 1)  
   
 Applicabile solo se *tutti i costi sono >= 0*.  
   
+![](./img/Schermata_20261126_105138.png)  
+  
+| it  | A     | B             | C             | D             | E             | F             | S                | $$\hat{v}$$ |  
+| --- | ----- | ------------- | ------------- | ------------- | ------------- | ------------- | ---------------- | --------- |  
+| 0   | 0 (^) | $$+\infty$$ (^) | $$+\infty$$ (^) | $$+\infty$$ (^) | $$+\infty$$ (^) | $$+\infty$$ (^) | A, B, C, D, E, F |           |  
+| 1   | *     | 7 (A)         | 1 (A)         | $$+\infty$$ (^) | $$+\infty$$ (^) | $$+\infty$$ (^) | B, C, D, E, F    | A         |  
+| 2   |       | 6 (C)         | *             |               | 3 (C)         | 8 (C)         | B, D, E, F       | C         |  
+| 3   |       | 5 (E)         |               | 8 (E)         | *             |               | B, D, F          | E         |  
+| 4   |       | *             |               | -             |               | 6 (B)         | D, F             | B         |  
+| 5   |       |               |               |               | X             | *             | D                | F         |  
+| 6   |       |               |               | *             |               |               | $$\emptyset$$      | D         |  
+  
 Lemma  
 Alla fine dell'iterazione: ogni nodo  
-- $$i\in S: \pi_{i}$$ è costo di un cammino minimo da s a i, p(i) è il predecessore di i su tale cammino  
-- $$i\in\bar{S}:\pi_{i}$$ è costo cammino da s a i tale che sia costo minimo sotto vincolo di usare solo nodi in S, p(i) è il predecessore di i su tale cammino  
+- $$i\in S: \pi_{i}$$ è costo di un cammino minimo da s a i,   
+  p(i) è il predecessore di i su tale cammino   
+  tale cammino usa solo nodi in S  
+- $$i\in\bar{S}:\pi_{i}$$ è costo cammino minimo da s a i con solo nodi in S,  
+  p(i) è il predecessore di i su tale cammino  
   
-Le operazioni che aggiungono complessità sono la ricerca del minimo (O(n)) e le iterazioni con i nodi (O(n)). Notiamo però che i nodi, dopo che sono selezionati, i loro successori non vengono più considerati: il costo ammortizzato di iterazione è (O(log n)).  
+Le operazioni che aggiungono complessità sono la ricerca del minimo per ogni iterazione $$O(|N^{2}|)$$ e le iterazioni con i nodi O(|N|).   
+Notiamo però che i nodi, dopo che sono selezionati, i loro successori non vengono più considerati: il costo ammortizzato di iterazione è O(|A|).  
+La complessità è $$O(N^{2})$$. Dobbiamo gestire la ricerca del minimo, dipende dalla struttura di dati.  
+  
 La complessità è $$O(|A|\log N)$$ con heap binario.  
   
 ### Branch and Bound: problema di programmazione lineare intera  
 $$\begin{array}{rcll}z_{I}=&\max\backslash\min &c^{T}x\\&\text{s.t.}&Ax=b\\&&x_{i}\in\mathbb{Z}_{+}^{n}&i\in I\end{array}$$  
-**Rilassamento continuo**  
+**Rilassamento continuo (o lineare)**  
 $$\begin{array}{rcl}z_{L}=&\max\backslash\min &c^{T}x\\&\text{s.t.}&Ax=b\\&&x\geq0\end{array}$$  
 Nei problemi di massimo $$z_{L}\geq z_{I}$$ è *Upper Bound* (sempre arrotondato in eccesso)  
 Nei problemi di minimo $$z_{L}\leq z_{I}$$ è *Lower Bound*.  
@@ -653,6 +703,8 @@ Nei problemi di minimo $$z_{L}\leq z_{I}$$ è *Lower Bound*.
 Usiamo il metodo divide-et-impera per trovare l'ottimo di ogni porzione della soluzione ammissibile. Il migliore tra queste è la soluzione ottima del problema.  
   
 Costruiamo due sotto-problemi (branch) con una soluzione del rilassamento continuo in arrotondamento a difetto e eccesso.  
+es.  
+![](./img/Schermata_20261201_112832.png)  
   
 **Metodo del Branch-and-Bound (B&B)**  
 > *Inizializzazione:* Risolvi rilassamento per $$x_{0}^{R}$$ e stima ottimistica $$B_{0}$$ e poni $$L=\{(P_{0},B_{0})\},\bar{x}=\emptyset,\bar{z}=+\infty(\min)[-\infty(\max)]$$  
@@ -667,7 +719,7 @@ Costruiamo due sotto-problemi (branch) con una soluzione del rilassamento contin
 > 			`else if` $$B_{j}$$ non è migliore di $$\hat{z}$$: `continue`  
 > 			`else if` $$x_{j}^{R}$$ è intera:  
 > 				`if` $$x_{j}^{R}$$ è migliore di $$\bar{z}$$:  
-> 					aggiorna  
+> 					aggiorna $$\bar{z}\leftarrow B_{j},\ \bar{x}\leftarrow x_{ij}^{R}$$  
 > 					elimina da L tutti i nodi k con $$L_{k}$$ non migliore di $$\bar{z}$$  
 > 				`continue`  
 > 		*Ricorsione:* `else` aggiungi $$(P_{j},B_{j})$$ a L  
