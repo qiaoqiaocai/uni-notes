@@ -447,6 +447,61 @@ Passo 1.2: definizione della lista di controllo
   
 Dai metodi formali si deriva una descrizione simbolica con significati che possono essere validati in automatico.  
   
+Una SW deve possedere proprietà non-funzionali di  
+- costruzione: architettura, codifica, integrazione;  
+- uso: esperienza utente, affidabilità, precisione;  
+- funzionamento: prestazioni, robustezza, sicurezza;  
+  
+La verifica traccia, accerta, assicura e soddisfa.  
+Dobbiamo rendere la verifica meno costosa e automatica possibile.  
+Il costo di rilevazione e correzione di errori cresce con l'avanzare dello sviluppo.  
+  
+Correttezza per costruzione, programmi verificabili con comportamento predicibile  
+  
+Codice predicibile = senza ambiguità di  
+- effetti laterali, es. variabili condivise, fuori da scope  
+- ordine di elaborazione e inizializzazione  
+- modalità di passaggio dei parametri  
+  
+Principi di programmazione  
+- Riflettere l'architettura (design) nel codice  
+- Separare interfaccia da implementazione  
+  evita accoppiamenti  
+- Massimizzare l'incapsulazione (information hiding)  
+- Tipi specializzati per specificare dati  
+  
+La verifica è più efficace quando il codice è ben strutturato (es. singola uscita)  
+Mette in relazione i segmenti di codice con porzioni di specifica.  
+  
+**Tracciamento**  
+Sono tabelle che specificano i requisiti e traccia il loro conseguimento. Deve essere automatizzato il più possibile.  
+Funzionalità di un file nell'header.  
+Tracciamento in avanti su progettaòzione di dettaglio e codifica per assegnamento requisiti a unità e moduli.  
+Tracciamento all'indietro per assicurarsi che tutti i requisiti sono presi in carico dallo stadio di avanzamento corrente.  
+  
+*Analisi di flusso di controllo*  
+per accertare l'esecuzione nella sequenza specificata, trovare codice non raggiungibile e identificare dei rischi di non terminazione.  
+Proseguire come un program counter / instruction pointer.  
+  
+*Analisi di flusso dei dati*  
+per accertare che nessun cammino di esecuzione acceda a variabili non valorizzate, non usare variabili globali  
+Store program computer  
+  
+*Analisi di limite*  
+per accertare la gestione dei limiti  
+- overflow produce valori maggiori del massimo rappresentabile  
+- underflow produce valori minori del minimo rappresentabile  
+e controllo di non accedere fuori dal range della struttura dati (range-checking)  
+  
+*Analisi dell'uso di stack*  
+per gestire la massima domanda di stack richiesta e verificare che non ci siano collisioni tra stack e heap (segmentation fault)  
+stack = memoria che ospita dati locali e indirizzi di ritorno, predefinito  
+heap = memoria che ricorda dati dinamici, tende ad essere frammentato  
+  
+*Analisi temporale*  
+per studiare le dipendenze temporali (latenza) tra le uscite e ingressi del programma  
+Non si conosce il costo temporale di statement new e flussi senza limite.  
+  
 #### Analisi Dinamica  
 AD viene fatta tramite test ripetibili specifici a  
 - ambiente d'esecuzione: stato iniziale  
@@ -482,108 +537,86 @@ Validazione
 - *test di sistema* è interna dal fornitore  
 - *collaudo* è supervisionata dal committente  
   
-| analisi<br>statica |     {::nomarkdown} <u>1. Capitolato</u> {:/nomarkdown}      | <------> |  {::nomarkdown} <u>9. Collaudo</u> {:/nomarkdown}  |  
-| ------------------ | :---------------------------: | :------: | :------------------: |  
-|                    |   2. Analisi dei requisiti    |  <-PQ->  |  8. Test di sistema  |  
-|                    |    3. Progettazione logica    |  <-PQ->  | Test di integrazione |  
-|                    | 4. Progettazione di dettaglio |  <-PQ->  |   6. Test di unità   |  
-|                    |               >               |          |          ^           |  
+Strategie di integrazione  
+- {::nomarkdown} <u>bottom-up</u> {:/nomarkdown}, si integrano in modo incrementale prima le componenti con poche dipendenze d'uso (vengono chiamate più di quanto chiamano) e maggiore utilità interna  
+  (interne $$\rightarrow$$ intermedie $$\rightarrow$$ utente) ritarda le funzioni visibili all'utente   
+- {::nomarkdown} <u>top-down</u> {:/nomarkdown}, si integrano in modo incrementale prima le componenti con tante dipendenze d'uso e maggiore utilità esterna  
+  (utente $$\rightarrow$$ intermedie $$\rightarrow$$ interne) richiede tanti stub  
+  
+Non definita nel PoC[^5].  
+  
+| analisi statica |                               | analisi dinamica |                         |  
+| --------------- | :---------------------------: | :--------------: | :---------------------: |  
+|                 |     {::nomarkdown} <u>1. Capitolato</u> {:/nomarkdown}      |     <------>     |   {::nomarkdown} <u>9. Collaudo</u> {:/nomarkdown}    |  
+| AR $$\uparrow$$   |   2. Analisi dei requisiti    |     <-PdQ->      |   8. Test di sistema    |  
+| RTB $$\uparrow$$  |    3. Progettazione logica    |     <-PdQ->      | 7. Test di integrazione |  
+| PB $$\uparrow$$   | 4. Progettazione di dettaglio |     <-PdQ->      |    6. Test di unità     |  
+|                 |               >               |   5. Codifica    |            ^            |  
   
 Per ogni punto del modello a V (eccetto la codifica) viene affiancato da un documento.  
+AR = Analisi requisiti  
+PB = Product Baseline  
   
-Una SW deve possedere proprietà non-funzionali di  
-- costruzione: architettura, codifica, integrazione;  
-- uso: esperienza utente, affidabilità, precisione;  
-- funzionamento: prestazioni, robustezza, sicurezza;  
-  
-La verifica traccia, accerta, assicura e soddisfa.  
-Dobbiamo rendere la verifica meno costosa e automatica possibile.  
-Il costo di rilevazione e correzione di errori cresce con l'avanzare dello sviluppo.  
-  
-Correttezza per costruzione, programmi verificabili con comportamento predicibile  
-  
-Codice predicibile = senza ambiguità di  
-- effetti laterali, es. variabili condivise  
-- ordine di elaborazione e inizializzazione  
-- modalità di passaggio dei parametri  
-  
-Riflettere l'architettura (design) nel codice  
-Separare interfaccia con implementazione  
-Massimizzare l'incapsulazione  
-Tipi specializzati per specificare dati  
-  
-La verifica è più efficace quando il codice è ben strutturato (es. singola uscita)  
-Mette in relazione i segmenti di codice con porzioni di specifica.  
-  
-Tracciamento  
-Sono tabelle che specificano i requisiti e traccia il loro conseguimento. Deve essere automatizzato il più possibile.  
-Tracciamento in avanti su progettazione di dettaglio e codifica per assegnamento requisiti a unità e moduli.  
-Tracciamento all'indietro per assicurarsi che tutti i requisiti sono presi in carico dallo stadio di avanzamento corrente.  
-  
-*Analisi di flusso di controllo*  
-per accertare l'esecuzione nella sequenza specificata e identificare dei rischi di non terminazione  
-  
-*Analisi di flusso dei dati*  
-per accertare che nessun cammino di esecuzione acceda a variabili non valorizzate, non usare variabili globali  
-  
-*Analisi di limite*  
-per accertare la gestione dei limiti  
-- overflow produce valori maggiori del massimo rappresentabile  
-- underflow produce valori minori del minimo rappresentabile  
-e controllo di non accedere fuori dal range della struttura dati (range-checking)  
-  
-*Analisi dell'uso di stack*  
-per gestire la massima domanda di stack richiesta e verificare che non ci siano collisioni tra stack e heap  
-stack = memoria che ospita dati locali e indirizzi di ritorno  
-heap = memoria che ricorda dati dinamici, tende ad essere frammentato  
-  
-*Analisi temporale*  
-per studiare le dipendenze temporali (latenza) tra le uscite e ingressi del programma  
-Non si conosce il costo temporale di statement new e flussi senza limite.  
-  
-Analisi dinamica  
-Catena causale  
+*Catena causale*  
+Failure, comportamento fuori specifica  
+Fault, causa in programma del failure, bug  
+Mistake, causa esterna del fault (da gestire)  
 Debugging = rimuove causa di comportamenti inattesi  
+  
 Test < Casi di esecuzione reali  
 Ogni test (caso di prova) deve avere  
 - valori d'ingresso del programma  
 - stato iniziale atteso  
-- effetto atteso che decise l'esito dell'esecuzione  
+- effetto atteso che decide l'esito dell'esecuzione  
+Devono essere ripetibili, limitati e quantificabili  
+  
+Attività onerose devono produrre tanto valore quanto costano: legge del rendimento decrescente (diminishing returns).  
+Numero di difetti trovati diminuisce con l'onerosità degli test.  
+Unit test -> Integration test -> System test -> Stress test -> Exotic edge cases  
   
 PdP (piano di pianifica) determina la massima quantità di risorse assegnate alla verifica  
 PdQ (piano di qualità) fissa gli obiettivi minimi di qualità da raggiungere la verifica e quali e quante prove per avere il massimo grado di copertura  
   
-Attività onerose devono produrre tanto valore quanto costano: legge del rendimento decrescente (diminishing returns)  
-  
 I test senza errori non provano l'assenza di difetti (Dijstra).  
+Principi di testing di Betrand Meyer  
 - sono costruiti in modo da rompere il programma  
+- non sono sostituti delle specificazioni  
+- ogni esecuzione deve essere fornire un test case incluso nei test del programma  
+- gli oracoli (aspettative) fanno parte del programma  
 - riproducibili ed valutabili obiettivamente  
 - qualità più importante è trovare difetti  
-- gli oracoli (aspettative) fanno parte del programma  
+  
+| Stadio          | Attività di prova                                                                                                                |  
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------- |  
+| 1. Specifica    | (1) oggetto, (2) obiettivo, (3) risorse necessarie, (4) passi di esecuzione, (5) esito atteso, (6) modalità di verifica di stato |  
+| 2. Codifica     |                                                                                                                                  |  
+| 3. Compilazione | (codice sotto prova)<br>I. prova eseguibile (archiviato)                                                                         |  
+| 4. Esecuzione   | II. dati in ingresso<br>III. dati in uscita (archiviato)                                                                         |  
+| 5. Analisi      | di copertura, prestazionale, funzionale                                                                                          |  
   
 **Test funzionali (black-box)**  
 Controllano l'accoppiamento di input e stato iniziale con l'output dell'oggetto. Contribuiscono ai *Requirements Coverage*.  
 Problema: ci sono tantissimi input possibili  
-Valutazione secondo le classi di equivalenza:   
+  
+Valutazione secondo le classi di equivalenza, dati input che producono lo stesso comportamento funzionale:   
 - valori nominali   
 - valori di limite legali  
 - valori illegali  
+  
 Più argomenti vengono passati, più è complicato fare questi test.  
   
 **Test strutturali (white-box)**  
-Verificano che ogni cammino di esecuzione fanno quello che ci si aspetta. Perseguendo un alto structural coverage.  
+Verificano che ogni cammino di esecuzione fanno quello che ci si aspetta. Perseguendo un alto *Structural Coverage*.  
 Structural Coverage è composta da:  
-- *Statement coverage* calcola che tutti i comandi vengano eseguiti almeno una volta da test con esito atteso  
-- *Branch coverage*, calcola che ogni ramo venga attraversato almeno una volta da test con esito atteso  
+- {::nomarkdown} <u>Statement coverage</u> {:/nomarkdown} calcola che tutti i comandi vengano eseguiti almeno una volta da test con esito atteso  
+- {::nomarkdown} <u>Branch coverage</u> {:/nomarkdown}, calcola che ogni ramo venga attraversato almeno una volta da test con esito atteso  
   Il numero di cammini indipendenti di una singola unità è detta complessità ciclomatica  
-- *Decision/Condition coverage* calcola che ogni decisione assuma almeno una volta entrambi i valori di verità dal test  
+- {::nomarkdown} <u>Decision/Condition coverage</u> {:/nomarkdown} calcola che ogni decisione assuma almeno una volta entrambi i valori di verità dal test  
   
-Strategie di integrazione  
-bottom-up, si integrano incrementalmente le componenti con poche dipendenze d'uso (vengono chiamate più di quanto chiamano)  
-top-down, si integrano incrementalmente le componenti con tante dipendenze d'uso (vengono chiamate meno di quanto chiamano)  
+Attenzione: nelle condizioni ci sono i connettivi logici, valutare la tabella di verità (decisioni)  
   
-Test di sistema  
-Verificano che l'esecuzione del sistema soddisfi i requisiti software. Completano i requirements coverage.  
+**Test di sistema**  
+Verificano che l'esecuzione del sistema soddisfi i requisiti software. Completano i requirements coverage dai unit test funzionali.  
   
 Test di regressione  
 Controlla che le modifiche effettuale sul alcune unità non danneggino il resto del sistema. Attua processi di Problem Resolution e Change Management.  
@@ -607,4 +640,7 @@ Il debito tecnico si dovrebbe usare solo quando si ha piena consapevolezza e con
 	L'insieme di attività correlate e coese che trasformano ingressi (bisogni) in uscite (prodotti) secondo regole date consumando risorse nel farlo.  
   
 [^4]: **RTB**  
-	Requirements and Technologies Baseline, analisi dei requisiti e prototipo del prodotto.
+	Requirements and Technologies Baseline, analisi dei requisiti e prototipo del prodotto.  
+  
+[^5]: **PoC**  
+	Proof of Concept, prova di integrazione tecnologica, aiuta alla scelta di tecnologie da usare

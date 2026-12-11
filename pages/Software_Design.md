@@ -594,7 +594,6 @@ Problema: non è detto che tutte le implementazioni hanno bisogno delle stesse i
 Fornisce un template del processo senza specificare il comportamento dei singoli metodi  
   
 ```java  
-  
 public abstract class LoginManager {  
 	protected abstract void validateInput(username, password);  
 	protected abstract void authenticate(username, password);  
@@ -626,6 +625,8 @@ Problema: notify() deve essere chiamato, inefficiente (notifica tutti gli observ
 **Single Responsibility principle** (coesione)  
 Un oggetto deve avere una singola responsabilità ovvero, tutti i suoi client devono usare tutti i suoi metodi.  
   
+Responsabilità separate evita rigidità.  
+  
 Problema: crea una dipendenza transitiva difficilmente tracciabile.  
   
 **Open-Close principle**  
@@ -633,13 +634,103 @@ Il metodo deve essere aperto alle estensioni ma chiuso alle modifiche.
 I programmi che seguono questo principio non subiscono "cascade of changes".  
 es. Polimorfismo  
   
+Invecchiato un po' male, ancora fondamentale per programmazione ad oggetti.  
+  
 **Liskov Substitution principle**  
 Funzioni che usano puntatori e riferimenti nella classe base devono poter usare oggetti dalle classi derivate senza saperlo.  
   
 Evitare override di un metodo concreto pubblico.  
   
-Design by contract: definire le pre e post definizioni dove la pre-condizione delle classi derivate devono essere più lasche della classe base mentre la post-condizione devono essere più forte.  
+Design by contract: definire le pre e post condizioni (invarianti) su cui si fanno i test. La pre-condizione delle classi derivate devono essere più lasche della classe base mentre la post-condizione devono essere più forte.  
   
 **Interface Segregation principle**  
 La riduzione di accoppiamento significa dipendere dalle interfacce e non dalle implementazioni.   
 Problema: implementazioni non danno errori, sono più difficili da trovare  
+  
+## Sviluppo agentico  
+Campo che cambia molto in fretta  
+  
+LLM < prompt < context < harness  
+  
+Inner loop   
+1. modello sceglie il prossimo step  
+2. harness è il programma intorno al modello, costruisce il contesto e inizia i tool  
+3. environment risponde con fatti: errore di compilazione e risultati dei test  
+  
+I modelli sono   
+- black box  
+- non deterministici  
+- hanno un contesto limitato, dipende dai token  
+- non hanno memoria  
+  
+```  
+Define a token.  
+[Define][ a][ token][.]  
+```  
+  
+Risponde a cosa gli viene fornito.  
+E' importante scrivere tutti i requisiti in modo comprensivo  
+- non ambiguo, una sola interpretazione  
+- completo  
+- verificabile, decidibile con test  
+- consistente  
+  
+Accountability ricade sul programmatore.  
+  
+**Prompt pattern**  
+  
+| Pattern      | Definisci                            | Aiutano quando                              |  
+| ------------ | ------------------------------------ | ------------------------------------------- |  
+| Persona      | chi sei                              | Si vuole mantenere un tono o punto di vista |  
+| Examples     | coppie di input/output               | Si deve descrivere il problema              |  
+| Step by step | "think before you answer"            | La risposta ha bisogno di argomentazione    |  
+| Structure    | tags intorno all'istruzione e i data | Il prompt comprende istruzioni e data       |  
+  
+### Context engineering  
+All'aumentare di contesto, i modelli diventano più stupidi (circa 40%)  
+Limitare la finestra di contesto.  
+  
+**Progressive disclosure**, fornire informazioni solo quando sono necessari.  
+1. nome e descrizione, sempre a startup  
+2. corpo di `SKILL.md`, quando si ha bisogno della skill  
+3. linked file e scripts, riferiti nel corpo  
+  
+`AGENTS.md` deve essere corto, la documentazione è riferita da `/docs`.  
+Descrivere quando devono essere usati.  
+  
+Compaction: sintesi dell'intera conversazione, evitare quella automatica (non si sa come sintetizza).  
+  
+### Harness engineering  
+*Guides* sono feed-forward per limitare le risposte. Gli agenti possono ignorarle.  
+*Sensors* sono feedback che giudicano le risposte. Quando un sensore blocca, gli agenti non possono ignorarle.  
+*Constraints* sono vincoli per definire azioni proibite. Non possono essere ignorate.  
+  
+JEV   
+  
+Debito tecnico vengono moltiplicate con i LLM.  
+  
+| Sensore          | Test                   | Protegge                  |  
+| ---------------- | ---------------------- | ------------------------- |  
+| Formato          | Coding convenctions    | stile                     |  
+| Test             | Unit test              | comportamento             |  
+| Architettura     | Hexagonal architecture | dipendenze e convenzioni  |  
+| Lint             | Static analysis        | contro cattivi costrutti  |  
+| CRAP             | Complexity, coverage   | semplici metodi testabili |  
+| Mutation testing | Test adequacy          | l'efficacia dei test      |  
+  
+**CRAP (Change Risk Analysis and Predictions)**  
+$$CRAP=comp(m)^{2}*(1-cov(m))^{2}+comp(m)$$  
+- comp: complessità ciclomatica  
+- cov: test coverage, da 0 a 1.  
+  
+Da imporre un valore massimo di CRAP in base al progetto.  
+  
+**Mutation test**  
+L'agente scrive il codice e il test. Ad ogni modifica viene eseguito un test. Cambiamenti non catturati sono *mutanti* da eliminare.  
+  
+Back-pressure  
+- Agent hook, l'harness dell'agente  
+- Git hook, git prima del commit  
+  
+L'harness è codice per cui deve avere un proprio version control e controlli.  
+Alla sua modifica si deve compiere un *eval* ovvero un test ripetuto su input e il suo criterio di successo che fornisce uno score.

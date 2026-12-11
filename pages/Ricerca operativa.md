@@ -728,9 +728,13 @@ Possiamo usare il criterio del Best Bound First sui nodi attivi.
   
 Non trovare un incumbent subito porta all'algoritmo ad avere una complessità alta.  
   
-Ragioniamo: se tutti i coefficienti delle variabili nella funzione obiettivo sono interi e c'è un vincolo di interezza, allora la soluzione obiettivo è intera. Possiamo rendere i bound interi.  
+Possibili variazioni al B&B:  
+1.  ad ogni nodo provare a generare una soluzione ammissibile approssimando la soluzione frazionale del rilassamento continuo  
+2. se tutti i coefficienti delle variabili nella funzione obiettivo sono interi e c'è un vincolo di interezza, allora la soluzione obiettivo è intera. Possiamo rendere i bound interi.  
   
-Nei problemi di massimo \[SA:UB] upper-bound diventa più piccolo da padre a figlio mentre, nei problemi di minimo\[LB:SA] il lower-bound diventa più grande da padre a figlio.  
+Usare solo 1. non rende l'algoritmo più efficiente nel tempo. Usarle entrambi 1. + 2. permette di chiudere subito dei nodi.  
+  
+Nei problemi di massimo \[SA:UB] upper-bound diventa più piccolo da padre a figlio mentre, nei problemi di minimo \[LB:SA] il lower-bound diventa più grande da padre a figlio.  
   
 **Scelte progettuali**  
 Branch: scelta di branch (es. più frazionaria, più intera, etc.), ovvero costruire sotto-problemi sempre più semplici; almeno convergere (soluzione)  
@@ -743,7 +747,7 @@ Fathoming:
   
 Strategie di esplorazione: Depth First, Best Bound First, mista, diving etc.  
   
-Valutazione di soluzioni ammissibili: euristiche e rounding sulla soluzione frazionaria (a condizione di interezza)  
+Valutazione di soluzioni ammissibili per rendere l'algoritmo più efficiente: euristiche e rounding sulla soluzione frazionaria (a condizione di interezza)  
   
 Arresto standard ($$\bar{x}$$ ottima), anticipato (max time, $$\bar{x}$$ possibilmente non ottima) o *optimality gap* entro soglia (bound vicino all'ottimo, variabili intere)  
   
@@ -753,5 +757,3 @@ UB <= LB di tutte le altre foglie
 LB = UB  
   
 B&B vengono anche chiamati path-finding o alpha-beta pruning  
-  
-Enable-WindowsOptionalFeature -Online -FeatureName VirtualMachinePlatform

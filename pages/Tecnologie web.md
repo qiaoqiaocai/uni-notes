@@ -762,12 +762,15 @@ e feedforward, informazioni su cosa accadrà eseguendo una azione
 Funzionale(efficace e efficiente) > Robusta > Usabile > Accattivante  
   
 *Design emozionale*  
-Le emozioni aiutano gli utenti a interessarsi e ricordarsi informazioni.  
-Utile per gestire errori e imprevvisti.  
-es. contrasto  
+Le emozioni aiutano gli utenti a interessarsi e ricordarsi informazioni. Utile per gestire errori e imprevisti.  
+  
+Sorpresa <- contrasto  
+personificazione, esclusività, anticipazione, rewards, mascotte  
 Attenzione a non usarne troppo, confonde.  
   
 Contenuto non interessante o presentato male porta apatia.  
+Pigrizia e scetticismo  
+  
 Verifica  
 - personalità corretta per il brand  
 - non troppo simile al competitor  
@@ -775,7 +778,14 @@ Verifica
 - evitare tecnicismi e abbreviazioni  
 - usare la forma attiva e personale  
 - evitare verbi nascosti  
+- non troppi vincoli quando non servono  
 Nei form mettere gli esempi sotto invece che nella casella.  
+  
+Errori:   
+- tono che dipende dall'applicazione  
+- assumersi responsabilità  
+- spiegare l'accaduto (attenzione agli utenti malevoli)  
+- aiutare a risolvere o dare una via d'uscita  
 area-live per gli errori, non solo il colore rosso  
   
 ## SEO (Search Engine Optimisation)  
