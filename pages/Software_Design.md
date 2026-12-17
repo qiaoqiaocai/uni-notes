@@ -705,8 +705,6 @@ Compaction: sintesi dell'intera conversazione, evitare quella automatica (non si
 *Sensors* sono feedback che giudicano le risposte. Quando un sensore blocca, gli agenti non possono ignorarle.  
 *Constraints* sono vincoli per definire azioni proibite. Non possono essere ignorate.  
   
-JEV   
-  
 Debito tecnico vengono moltiplicate con i LLM.  
   
 | Sensore          | Test                   | Protegge                  |  

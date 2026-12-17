@@ -751,9 +751,10 @@ Valutazione di soluzioni ammissibili per rendere l'algoritmo più efficiente: eu
   
 Arresto standard ($$\bar{x}$$ ottima), anticipato (max time, $$\bar{x}$$ possibilmente non ottima) o *optimality gap* entro soglia (bound vicino all'ottimo, variabili intere)  
   
-Valore ottimo del min \[LB : UB]  
+Foglia che chiude min \[LB : UB]  
 LB >= del parente  
 UB <= LB di tutte le altre foglie  
 LB = UB  
+(viceversa per max)  
   
-B&B vengono anche chiamati path-finding o alpha-beta pruning  
+B&B vengono anche chiamati path-finding, a star o alpha-beta pruning  
