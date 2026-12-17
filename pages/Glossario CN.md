@@ -7,9 +7,9 @@ tags:
   - review
 ---
 In particolare  
-- [metodi iterativi lineari stazionali per soluzione di Ax=b](#12.%20Metodi%20iterativi%20lineari%20stazionari%20per%20soluzione%20di%20Ax=b:%20idea generale,%20condizioni%20per%20la%20consistenza,%20possibili%20vantaggi,%20risultato%20di%20convergenza%20generale%20che%20si%20deduce%20dal%20lemma%20delle%20contrazioni)  
+- [metodi iterativi lineari stazionali per soluzione di Ax=b](Glossario%2520CN.md##12.%2520Metodi%2520iterativi%2520lineari%2520stazionari%2520per%2520soluzione%2520di%2520Ax=b%2520idea%2520generale,%2520condizioni%2520per%2520la%2520consistenza,%2520possibili%2520vantaggi,%2520risultato%2520di%2520convergenza%2520generale%2520che%2520si%2520deduce%2520dal%2520lemma%2520delle%2520contrazioni)  
 - [lemma contrazioni](Glossario%2520CN.md##11.%2520Punti%2520fissi,%2520lemma%2520delle%2520contrazioni%2520con%2520dimostrazione.)  
-- proiezioni ortogonali  
+- [proiezioni ortogonali](Glossario%2520CN.md##)  
   
 ##### 1. Sistema binario e sistema floating-point IEEE754 dei numeri macchina  
 ?  
@@ -229,28 +229,74 @@ Def "Molteplicità di una radice"
 ##### 22. Metodo di Newton: euristica e definizione. Teorema di convergenza locale per radici semplici con dimostrazione  
 Teorema: "convergenza locale per radici semplici"  
 Dato un $$f\in\mathcal{C}^{2}([a,b])$$ e un $$x^{*}$$ radice semplice di $$f\in[a,b]$$, esiste un intorno I di $$x^{*}$$ tale che il metodo di Newton inizializzato con $$x_{0}\in I$$ converge a $$x^{*}$$. Inoltre si ha$$\lim_{k\rightarrow+\infty}\frac{|e_{k+1}|}{|e_{k+1}|^{2}}=\left|\frac{f''(x^{*})}{2f'(x^{*})}\right|$$  
-23. Test di arresto per il metodo di Newton  
-24. Newton come metodo iterativo: mappa di iterazione, versione del lemma delle contrazioni con g: [a,b]---->R, e applicazione alla convergenza di Newton per radici semplici  
-25. Caso di radici multiple: convergenza lineare locale del metodo di Newton  
-26. Problema generale dell'interpolazione di dati e funzioni su uno spazio lineare di funzioni continue: linearità e sistema di Vandermonde  
-27.  Invertibilità della matrice di Vandermonde (con dimostrazione nel caso algebrico e base monomiale)  
-28.  Base dei polinomi di Lagrange definizione uso derivazione e calcolo  
-29.  Stabilità dell'interpolazione rispetto a perturbazioni in norma uniforme: costante di Lebesgue  
-30.  Convergenza del polinomio interpolante: teoremi di Wierstrass e di Jackson, stima di Lebesgue considerazioni qualitative che ne discendono    
+  
+##### 23. Test di arresto per il metodo di Newton  
+?  
++++  
+  
+##### 23. Newton come metodo iterativo: mappa di iterazione, versione del lemma delle contrazioni con g: \[a,b\]---->R, e applicazione alla convergenza di Newton per radici semplici  
+?  
+Il metodo di Newton può essere visto come iterazione di punto fisso $$x_{k+1}=g(x_{k})$$ con   
+$$g(x)=x\frac{f(x)}{f'(x)}$$Per il lemma delle contrazioni, converge se $$|g'(x)|<1$$ in un intorno del punto fisso.  
++++  
+  
+##### 23. Caso di radici multiple: convergenza lineare locale del metodo di Newton  
+?  
+Se $$a$$ è radice di molteplicità $$m>1$$, il metodo di Newton converge linearmente con fattore di convergenza $$(m-1)/m$$.  
++++  
+  
+##### 23. Problema generale dell'interpolazione di dati e funzioni su uno spazio lineare di funzioni continue: linearità e sistema di Vandermonde  
+?  
+Dati $$n+1$$ punti distinti $$(x_{i},y_{i})\text{ con }i=0,...n$$ trovare un polinomio $$p_{n}(x)$$ di grado al più n tale che  
+$$p_n(x_{i})=y_{i}\quad i=0,...,n$$  
+Questo polinomio interpolante esiste ed è unico.  
+  
+Nella base monomiale $$\{1,x,x^{2},...,x^{n}\}$$, il problema di interpolazione porta al sistema lineare  
+$$\left[\begin{matrix}1&x_{0}&x_{0}^{2}&...&x_{0}^{n}\\1&x_{1}&x_{1}^{2}&...&x_{1}^{n}\\ \vdots&\vdots&\vdots&&\vdots\\1&x_{n}&x_{n}^{2}&...&x_{n}^{n}\end{matrix}\right]\left[\begin{matrix}a_{0}\\ a_{1}\\ \vdots\\ a_{n}\end{matrix}\right]=\left[\begin{matrix}y_{0}\\ y_{1}\\ \vdots\\ y_{n}\end{matrix}\right]$$  
+chiamato anche sistema di Vandermonde.  
++++  
+  
+##### 23.  Invertibilità della matrice di Vandermonde (con dimostrazione nel caso algebrico e base monomiale)  
+?  
+La matrice di Vanermonde V è invertibile se e solo se i nodi $$x_{i}$$ sono tutti distinti. In tal caso  
+$$\det(V)=\prod_{0\leq i<j\leq n}(x_{j}-x_{i})$$  
+*Dimostrazione*  
+Il determinante di Vandermonde può essere calcolato per induzione.   
+Per n=1, $$\det\left[\begin{matrix}1& x_{0}\\ 1& x_{1}\end{matrix}\right]=x_{1}-x_{0}$$  
+Per il caso generale, sottraendo dalla riga i la riga i-1 moltiplicata per $$x_{0}$$ (per $$i=n, n-1,...,1$$) si ottiene  
+$$\det(V)=(x_{1}-x_{0})(x_{2}-x_{0})...(x_{n}-x_{0})\det(V_{n-1})$$  
+dove $$V_{n-1}$$ è la matrice di Vandermonde di ordine n-1 con nodi $$x_{1},...,x_{n}$$. Continuando per induzione si arriva al risultato.  
++++  
+  
+##### 23.  Base dei polinomi di Lagrange: definizione, uso, derivazione e calcolo  
+?  
+I polinomi di base di Lagrange sono  
+$$L_{i}(x)=\prod_{j=0,j\neq i}^{n}\frac{x-x_{j}}{x_{i}-x_{j}}\quad i=0,...,n$$  
+Soddisfano $$L_{i}(x_{j})=\delta_{ij}$$ (delta di Kronecker).  
+  
+Il polinomio interpolante è  
+$$p_{n}(x)=\sum\limits_{i=0}^{n}y_{i}L_{i}(x)$$  
++++  
+  
+##### 23.  Stabilità dell'interpolazione rispetto a perturbazioni in norma uniforme: costante di Lebesgue  
+?  
++++  
+  
+23.  Convergenza del polinomio interpolante: teoremi di Wierstrass e di Jackson, stima di Lebesgue considerazioni qualitative che ne discendono    
       
-31. Nodi di Chebyshev e di Chebyshev lobatto vs nodi equispaziati  
-32. Calcolo della base di Lagrange e sua valutazione con algoritmi di algebra lineare  
-33. Base dei polinomi di Chebyshev, qualche proprietà utile  
-34. formula di rappresentazione dell'errore di interpolazione  
-35. Approssimzione ai minimmi quadrati condizioni per poter applicare il teorema delle proiezioni ortogonali  
-36. Prodotti scalari e matrici simmetriche definite (o semidefinite positive) matrice Gramiana e teorema di pitagora  
-37. Calcolo di basi ortogonali e identità di Parseval  
-38. Versione generale del teorema delle proiezioni ortogonali (no dim perchè uguale a qualla già fatta)  
-39. Approssimazione prodotta con il teorema delle proiezioni ortogonali, nucleo di riproduzione  
-40. Stima alla Lebesgue dell'errore di approssimazione prodotta con il teorema delle proiezioni ortogonali  
-41. Quadratura numerica: idea generale, quadratura interpolatoria, grado si esattezza, equazione dei momenti e pol di Lagrange    
+24. Nodi di Chebyshev e di Chebyshev lobatto vs nodi equispaziati  
+25. Calcolo della base di Lagrange e sua valutazione con algoritmi di algebra lineare  
+26. Base dei polinomi di Chebyshev, qualche proprietà utile  
+27. formula di rappresentazione dell'errore di interpolazione  
+28. Approssimzione ai minimmi quadrati condizioni per poter applicare il teorema delle proiezioni ortogonali  
+29. Prodotti scalari e matrici simmetriche definite (o semidefinite positive) matrice Gramiana e teorema di pitagora  
+30. Calcolo di basi ortogonali e identità di Parseval  
+31. Versione generale del teorema delle proiezioni ortogonali (no dim perchè uguale a qualla già fatta)  
+32. Approssimazione prodotta con il teorema delle proiezioni ortogonali, nucleo di riproduzione  
+33. Stima alla Lebesgue dell'errore di approssimazione prodotta con il teorema delle proiezioni ortogonali  
+34. Quadratura numerica: idea generale, quadratura interpolatoria, grado si esattezza, equazione dei momenti e pol di Lagrange    
       
-42. Formule del trapezio e della parabola: calcolo dei pesi  
-43. Rappresentazione dell'errore per formule del trapezio e della parabola semplici  
-44. Stabilità della quadratura, importanza dei pesi positivi e conseguente necessità delle formule composte  
-45. Formule composte dei trapezi e delle parabole (Cavalieri Simpson) definizione e rappresentazione dell'errore
+35. Formule del trapezio e della parabola: calcolo dei pesi  
+36. Rappresentazione dell'errore per formule del trapezio e della parabola semplici  
+37. Stabilità della quadratura, importanza dei pesi positivi e conseguente necessità delle formule composte  
+38. Formule composte dei trapezi e delle parabole (Cavalieri Simpson) definizione e rappresentazione dell'errore
