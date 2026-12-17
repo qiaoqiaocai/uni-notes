@@ -855,15 +855,26 @@ str_replace($dasostituire, $sostituzione, $stringa); //no espressioni solo strin
 | (...)    | gruppo                                                     |  
 | ^        | all'inizio                                                 |  
 | $        | alla fine                                                  |  
+|          |                                                            |  
   
 MySQLi  
   
 ## Javascript  
-Si deve usare con degrado aggraziato, ovvero il sito deve mantenere le proprie funzionalità anche quando il javascript non funziona.   
+Lavora in lato client e comunica con il server solo quando è necessario.  
+  
+Scripting non intrusivo  
+- non attira l'attenzione se non per *migliorare funzionalità*  
+- non si nota quando non funziona, *degrado aggraziato*  
+- non modifica le funzionalità della pagina, *accessibilità*  
+- non modifica la struttura della pagina, *separazione struttura-comportamento*  
+  
+Ha accesso al Document Object Model (DOM).  
+Gli script possono apparire nel header o nel body. Evitare più di 1 file.  
   
 Finestre modali (da usare solo per comunicazioni urgenti)  
 `alert("Errore")`  
   
+Javascript ha tipizzazione dinamica.  
 ```javascript  
 var lista = new Array(1,2,"pane");  
 var lista_spesa = ["pane", "latte"];  
@@ -873,6 +884,9 @@ lista.length->4;
 var voti = ["Marcus":"7", "Charles":"10"];  
 ```  
   
+=== controlla il valore e il tipo delle variabili comparate  
+  
+### Gestione di eventi  
 *BOM (Browser Object Model)* è un modello ad oggetti {::nomarkdown} <u>non standardizzato</u> {:/nomarkdown} che consente di interagire con il browser.  
   
 | Elemento        | Oggetto  |  
@@ -880,6 +894,45 @@ var voti = ["Marcus":"7", "Charles":"10"];
 | Finestra        | window   |  
 | Barra indirizzi | location |  
 | Barra status    | status   |  
+  
+```html  
+<a href="example.html" onclick="popUp(this.ref); return false;">Example</a>  
+```  
+Per dispositivi touch: ontouchend  
+  
+```javascript  
+function.popUp(winURL) {  
+	window.open(winURL, "popup");  
+}  
+```  
+  
+Con separazione tra comportamento e struttura  
+```html  
+<a href="example.html" class="popup">Example</a>  
+```  
+  
+```javascript  
+var links = document.getElementsByTagName("a");  
+for(var i=0; i<links.length; i++) {  
+	if(links[i].getAttribute("class") == "popup") {  
+		links[i].onclick = function() {  
+			popUp(this.getAttribute("href"));  
+			return false;  
+		}  
+	}  
+}  
+```  
+  
+| Attributo   | Tag                           | Considerazioni                                                |  
+| ----------- | ----------------------------- | ------------------------------------------------------------- |  
+| onchange    | `<input> <textarea> <select>` | da non usare spesso, si attiva ad ogni cambiamento dell'input |  
+| onblur      | `<body> <frame> <form> ...`   | quando si cambia focus                                        |  
+| onfocus     | `<body> <frame> <input> ...`  |                                                               |  
+| onclick     | `<a> <input>`                 | specifica per desktop                                         |  
+| onmouseover | `<a> <area>`                  | specifica per desktop                                         |  
+  
+Per capire che che browser sia usato, si deve cercare nell'user agent, complicato. Evitare di usarlo come condizione.  
+Testare invece le capacità (funzioni, video).  
   
 Per una completa separazione tra presentazione e funzionalità, gli script sono chiamati con `window.onload`.  
   
@@ -919,8 +972,6 @@ function delCookie(nome) {
 La loro grandezza massima è 4093kb; per poter salvare più informazioni, usare localStorage, sessionStorage o indexedDB.  
   
 **AJAX (Asynchronous Javascript and XML)** realizza uno scambio asincrono di dati. Usata per mandare e ricevere dati evitando modifiche al lato client.   
-  
-19 marzo (accattivante e accessibile)  
   
 | Requisiti progetto |                                                                                 |  
 | ------------------ | ------------------------------------------------------------------------------- |  
